@@ -1,20 +1,20 @@
 require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const path = require("path");
-const contactRoute = require("./route/contactRoute");
+import express, { json, static as staticMiddleware } from "express";
+import cors from "cors";
+import { resolve } from "path";
+import contactRoute from "./route/contactRoute";
 
 const app = express();
 
-app.use(express.json());
+app.use(json());
 app.use(cors());
 
 app.use("/", contactRoute);
 
 if (process.env.NODE_ENV === "production") {
-    app.use(express.static("client/build"));
+    app.use(staticMiddleware("client/build"));
     app.get("*", (req, res) =>
-        res.sendFile(path.resolve(__dirname, "client", "build", "index.html"))
+        res.sendFile(resolve(__dirname, "client", "build", "index.html"))
       );
 }
 const port = process.env.PORT || 5000;
